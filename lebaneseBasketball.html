@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lebanese Basketball Teams Info</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #b30000;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: left;
+    }
+    input, select, button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #b30000;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #800000;
+    }
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    ul li {
+      margin-bottom: 5px;
+    }
+	footer {
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    footer a {
+      margin: 0 10px;
+      color: #b30000;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+	  }
+	  img.logo {
+      max-width: 120px;
+      margin: 15px auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+<!-- Website Logo -->
+<div style="text-align:center; margin-bottom: 20px;">
+  <img src="C:\Users\USER\Desktop\Cedar ballers logo\Cedarballersnoback.png" alt="Website Logo" style="max-width:150px;">
+</div>
+
+  <h1>Lebanese Basketball Teams Info</h1>
+  <div class="card">
+    <h2>Enter Your Info</h2>
+    <input type="text" id="name" placeholder="Enter your name">
+    <br>
+    <label for="team">Favorite Team:</label>
+    <select id="team">
+      <option value="">--Select a team--</option>
+      <option value="riyadi">Al Riyadi Beirut</option>
+      <option value="sagesse">Sagesse SC</option>
+      <option value="beirut">Beirut Club</option>
+      <option value="champville">Champville SC</option>
+      <option value="homentmen">Homentmen Beirut</option>
+      <option value="antranik">Antranik Beirut</option>
+      <option value="antonine">Antonine Club</option>
+      <option value="tadamon">Tadamon Hrajel</option>
+      <option value="nsa">NSA (Nadim Souaid Academy)</option>
+      <option value="hoops">Hoops Club</option>
+	  <option value="central">Central Club</option>
+    </select>
+    <br>
+    <button onclick="showInfo()">Show Info</button>
+  </div>
+
+  <div id="output" class="card" style="display:none;"></div>
+<footer>
+    <p>Webpage created by <strong>Marc Azzi</strong></p>
+    <p>
+      <a href="https://www.instagram.com/cedar.ballers?igsh=MWFlbnd6ZHl0aG9vaw==" target="_blank">Instagram: Cedar Ballers</a> | 
+      <a href="https://www.tiktok.com/@marcazzi0" target="_blank">TikTok: marcazzi0</a>
+    </p>
+  </footer>
+
+  <script>
+    function showInfo() {
+      const name = document.getElementById("name").value.trim();
+      const team = document.getElementById("team").value;
+      const outputDiv = document.getElementById("output");
+
+      if (!name || !team) {
+        alert("Please enter your name and select a team!");
+        return;
+      }
+
+      const teamInfo = {
+        "riyadi": {
+          name: "Al Riyadi Beirut",
+		   logo: "https://upload.wikimedia.org/wikipedia/fr/6/6d/Al_Riyadi_Beirut.png",
+          info: "Al Riyadi Beirut is one of the strongest clubs in Lebanese basketball. They have won many league championships, and are regularly a top contender. They often compete in regional competitions too.",
+          recent: "In the latest season, they remain among the top teams, with strong domestic performance.",
+          topPlayers: ["Hayk Gyokchyan", "Amir Saoud", "Karim Zeinoun", "Ali Mansour", "Sergio Darwich", "Ismail Ahmad", "Bilal Tabara", "Habib Abdallah", "Youssef Ghantous", "Karim Abou Nasr", "Omar Soubra", "Perrin Bufford", "Ivan Buva", "Maurice Kamp" ],
+        },
+        "sagesse": {
+          name: "Sagesse SC",
+		  logo: "https://s3.amazonaws.com/media.riyadi.com/uploads/2016/05/09212006/Sagesse1.png",
+          info: "Sagesse (also known as Hekmeh) is historic and successful, especially in FIBA WA-SL / WASL and domestic Lebanese league. In recent years they have made comeback efforts, bringing in both foreign reinforcements and strong locals.",
+          recent: "They recently played in FIBA WASL Final 8, and key foreign players include Eric Green, Toni Carr and Paris Bass. Local players like Youssef Khayat and Jihad El Khatib as top prospects also many great Lebanese players.",
+          topPlayers: [ "Ali Haidar","Youssef Khayat","Gerrad Hadidian","Jad Khalil","Roudy Hajj Moussa","Mark Khoueiry","Joe Abi kheres","Lebanese Spot","Lebanese Spot","Eric Green","Toni Carr","Paris Bass"],
+        },
+        "beirut": {
+          name: "Beirut Club",
+		  logo: "https://upload.wikimedia.org/wikipedia/en/7/75/Beirut_Club_logo.png",
+		  info: "Beirut Club is relatively newer compared to some giants, but has grown quickly. They have become serious contenders in the Lebanese League. Their recruitment strategy sometimes brings strong players and they perform well in regular season. (Exact current roster less publicly documented.)",
+          recent: "They recently placed high in standings and are a top-tier club, pushing for playoffs.",
+          topPlayers: ["(Data to update)"],
+        },
+        "champville": {
+          name: "Champville SC",
+		   logo: "https://upload.wikimedia.org/wikipedia/fr/8/86/Champville_SC.png",
+          info: "Champville has a strong history, especially known for youth development and competitive performances in league and cup tournaments.",
+          recent: "Mid-to-upper table in recent seasons, occasionally disrupting larger clubs.",
+          topPlayers: ["(Data to update)"],
+        },
+        "homentmen": {
+          name: "Homenetmen Beirut",
+		  logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Hmemlogo2019.png",
+          info: "A club with solid fanbase, known for resilience. Often competitive in Lebanese league, though not always among the top 2-3 consistently.",
+          recent: "They have had close games, and perform respectably in league matches.",
+          topPlayers: ["Isaac Ayoubi","Jason Soufan","Gabriel Ajemian","Gary Chivichyan","Aziz Abdelmassih","Ahmad Ibrahim","Peter Dekermedjian","Tanios Akiki","Marwan Ziadeh","Jordan Stevens","Tyler Bey","Khalid Thomas"],
+        },
+        "antranik": {
+          name: "Antranik Beirut",
+		  logo: "https://upload.wikimedia.org/wikipedia/en/4/42/Antranik_logo.png",
+          info: "Antranik is one of the smaller but established clubs. They often compete strongly, though their resources are more limited than giants like Riyadi or Sagesse.",
+          recent: "They are mid-table in recent seasons; sometimes fighting relegation or lower playoff spots.",
+          topPlayers: ["(Data to update)"],
+        },
+        "antonine": {
+          name: "Antonine Club",
+		   logo: "https://static.flashscore.com/res/image/data/AsqGEYpG-6wfPPd6t.png",
+          info: "Antonine is another smaller club in the Lebanese first division. They have had ups & downs but maintain presence in the league.",
+          recent: "Results are mixed; often in mid to lower half of standings.",
+          topPlayers: ["(Data to update)"],
+        },
+        "tadamon": {
+          name: "Tadamon Hrajel",
+		   logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQBmj883XuWadD9LMiWlSpeJWi1ZLm75yz0A&s",
+          info: "Tadamon Hrajel is a smaller club; their recent performance has been challenging. They have struggled to avoid relegation and finish near lower parts of the table. :contentReference[oaicite:7]{index=7}",
+          recent: "In the 2024-25 season they finished around 10th in the Lebanese Basketball Championship.",
+          topPlayers: ["(Data to update)"],
+        },
+        "nsa": {
+          name: "NSA (Nadim Souaid Academy)",
+		    logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEHom2-wQoFbRwl3E6IG1DoMwaNOkMBntlBw&s",
+          info: "A development / smaller club, focusing often on bringing up young talent. Less well funded compared to big clubs.",
+          recent: "They tend to be lower in standings, with fewer wins in recent seasons.",
+          topPlayers: ["Christophe Khalil","Marvin Sarkis","Karam Mechref","Mike Hadad","Makye Richard","Charbel Sweid","Data to update"],
+        },
+        "hoops": {
+          name: "Hoops Club",
+		  logo: "https://s3.amazonaws.com/media.riyadi.com/uploads/2023/09/24153844/Hoops-1.png",
+          info: "Hoops Club is one of the smaller Beirut/greater-Beirut clubs. They often operate with smaller budgets, developing local players and sometimes surprising in matches.",
+          recent: "They have had seasons with many losses, lower part of table.",
+          topPlayers: ["Ahmad Ekkawi","Omar Jamal","George Yves Daaboul","Abed Sabagh","Data to update"],
+        },
+		"central": {
+          name: "Central Club",
+          logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8jgnSlOAroSm9abnCfOpH98Vaf2m8gkKFoA&s",
+          info: "Central Club is one of the Lebanese League’s smaller teams, contributing to the game’s growth.",
+		  recent: "Season 24-25 was a great season as their first year in d1.",
+		  topPlayers: ["(Data to update)"]
+		}
+        
+      };
+
+      const t = teamInfo[team];
+
+      // Build HTML
+      outputDiv.innerHTML = `
+        <h2>Hello, ${name} 👋</h2>
+        <h3>Your Favorite Team: ${t.name}</h3>
+		<img src="${t.logo}" alt="${t.name} logo" class="logo">
+        <p><strong>About the team:</strong> ${t.info}</p>
+        <p><strong>Recent performance:</strong> ${t.recent}</p>
+        <p><strong>2025-2026 Roster:</strong></p>
+        <ul>
+          ${t.topPlayers.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+      `;
+      outputDiv.style.display = "block";
+    }
+  </script>
+</body>
+</html>
